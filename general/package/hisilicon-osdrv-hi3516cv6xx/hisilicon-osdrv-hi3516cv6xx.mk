@@ -220,6 +220,11 @@ define HISILICON_OSDRV_HI3516CV6XX_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 644 -t $(TARGET_DIR)/etc/sensors \
 		$(HISILICON_OSDRV_HI3516CV6XX_PKGDIR)/files/sensor/config/gc4023_i2c_4M.ini
 
+	# OS04D10, on both variants with its driver: 2560x1440p30 RAW10, BGGR,
+	# linear, MIPI lanes 0 and 2 of the first port into VI device 0.
+	$(INSTALL) -m 644 -t $(TARGET_DIR)/etc/sensors \
+		$(HISILICON_OSDRV_HI3516CV6XX_PKGDIR)/files/sensor/config/os04d10_i2c_4M.ini
+
 endef
 
 $(eval $(generic-package))
