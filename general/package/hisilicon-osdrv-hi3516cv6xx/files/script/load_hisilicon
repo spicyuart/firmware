@@ -149,7 +149,13 @@ insert_ko() {
 	# modprobe open_user
 	case ${socmodel} in 20s|20g|00s|00g) modprobe open_aiisp ;; esac
 	# modprobe open_uvc
-	modprobe open_pm
+	# The vendor's open_pm sets the core voltage by PWM and hard-freezes
+	# OS04D10 boards; open_pm_stub only registers the PM module id MPI sys init
+	# needs (without it: ERR_SYS_BUSY). Built by OpenIPC/openhisilicon.
+	case "$SNS_TYPE0" in
+	os04d10) modprobe open_pm_stub ;;
+	*) modprobe open_pm ;;
+	esac
 	modprobe open_wdt
 	insert_security_subsys
 }
@@ -157,7 +163,7 @@ insert_ko() {
 remove_ko() {
 	remove_security_subsys
 	rmmod open_wdt 2>/dev/null
-	rmmod open_pm
+	rmmod open_pm_stub 2>/dev/null || rmmod open_pm
 	# rmmod open_uvc
 	rmmod open_aiisp &> /dev/null
 	# rmmod open_user
