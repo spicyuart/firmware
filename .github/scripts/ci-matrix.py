@@ -388,6 +388,10 @@ UNBUILT_FAMILIES = {
 # in OpenIPC/builder explicitly opts into it.
 NOT_BUILT = {
     "adaptive-link", "aic8800-openipc",
+    # Selected by a device profile in OpenIPC/builder, not by a board defconfig
+    # here: the hi3516cv6xx kernel has no cfg80211, so the package needs a kernel
+    # config only that profile carries.
+    "ws73-wifi-openipc",
     "aura-httpd", "baresip-openipc", "comgt", "exfat-nofuse-openipc", "f2fs-tools-openipc", "faceter-agent",
     "faceter-detector", "fdk-aac-openipc", "ffmpeg-openipc", "gdbserver-lite",
     "go2rtc", "grainmedia-osdrv-gm8138", "herald", "hisi-gpio", "i2c-telemetry",

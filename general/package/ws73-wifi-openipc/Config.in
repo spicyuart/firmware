@@ -1,0 +1,10 @@
+config BR2_PACKAGE_WS73_WIFI_OPENIPC
+	bool "ws73-wifi-openipc"
+	depends on BR2_LINUX_KERNEL
+	help
+	  HiSilicon WS73 (USB id ffff:3733) Wi-Fi driver: ws73v100_plat.ko
+	  (platform, uploads the chip firmware) and ws73v100.ko (cfg80211
+	  full-MAC). The chip firmware blobs and ws73_cfg.ini come from the
+	  same source tree. Needs CONFIG_CFG80211 in the kernel.
+
+	  https://github.com/gtxaspec/ws73v100-wifi
